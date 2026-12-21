@@ -1,54 +1,42 @@
-# Silent Interface
+# Silent Speech from Neck EMG
 
-> Exploring next-generation human-computer interaction through wearable sensing, intelligent systems, and silent communication technologies.
+Mouth a sentence without making a sound, and a decoder turns it into text. No microphone.
 
-## Overview
+<a href="media/demo.mp4"><img src="media/demo.gif" width="720" alt="Live demo: a silently mouthed sentence is decoded to text"></a>
 
-Silent Interface is an exploratory research project focused on developing new paradigms for human-computer interaction.
+[Full demo video (2.5 min)](media/demo.mp4)
 
-The project investigates how emerging sensing technologies and intelligent systems can enable more natural, efficient, and low-noise communication between humans and machines.
+<p>
+  <img src="media/gel_electrodes.jpg" width="49%" alt="Gel electrodes on the neck and jaw">
+  <img src="media/dry_electrode_holder.jpg" width="49%" alt="3D-printed dry-electrode neck holder">
+</p>
 
-## Motivation
+## Results (Dec 2026, single speaker)
 
-Current human-computer interfaces rely primarily on physical input devices or audible speech. Silent Interface explores alternative interaction approaches that aim to reduce environmental constraints while improving accessibility and usability.
+| Test | Result |
+|---|---|
+| 20-sentence closed set, live | 36 / 40 correct |
+| 20-sentence closed set, offline | ~98% correct choice |
+| Sentences never seen in training | ~30% of characters correct |
 
-## System Concept
+Data: 3,600+ silent sentences over 21 sessions, all from myself.
+
+## How it works
 
 ```
-Human intention
+6-ch surface EMG (neck/jaw) + 2 IMUs
         ↓
-Wearable sensing
+features, 49-dim per frame
         ↓
-Signal processing
+Conv1d ×2 → BiGRU ×2 → CTC   (~277K params)
         ↓
-Intelligent interpretation
-        ↓
-Human-computer interaction
+text
 ```
 
-## Research Direction
+Hold Space → mouth one sentence → release → the segment goes to the decoder → the sentence appears.
 
-Current exploration areas include:
+## Next
 
-- Wearable sensing systems
-- Human-computer interaction
-- Signal processing
-- Hardware-software co-design
-- Intelligent interface development
-
-## Current Status
-
-This project is under active development.
-
-Certain technical details, datasets, experimental results, and implementation specifics are intentionally withheld pending future academic publication and appropriate disclosure decisions.
-
-## Roadmap
-
-- Develop robust wearable interaction prototypes
-- Explore improved sensing and processing approaches
-- Investigate real-time intelligent interaction systems
-- Document research progress and engineering iterations
-
-## Publication Notice
-
-This repository provides a public overview of project vision and development direction. Research-specific materials are maintained separately until suitable publication and disclosure decisions are made.
+- Dry-electrode neck holder (3D-printed, in development)
+- Behind-ear RF sweep unit to sense tongue-tip position (board designed, not yet fabricated)
+- Open-vocabulary decoding
